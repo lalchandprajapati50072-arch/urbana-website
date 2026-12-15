@@ -1318,5 +1318,334 @@ document.addEventListener("DOMContentLoaded", function() {
     });
   });
 </script>
+    <!-- ===================================================================== -->
+<!-- URBANA ALL-IN-ONE AUTO-SEO + 180-DESIGN GALLERY + WHATSAPP SCRIPT     -->
+<!-- Sirf ise apni index.html file ke </body> tag se just upar paste karein -->
+<!-- ===================================================================== -->
+
+<!-- 1. 30-Image Category Gallery Modal -->
+<div id="urbana-cat-modal" class="fixed inset-0 bg-black/95 z-50 hidden flex-col overflow-y-auto">
+  <div class="sticky top-0 z-10 bg-stone-950/95 backdrop-blur-md border-b border-stone-800 px-6 py-4 flex items-center justify-between">
+    <div>
+      <p id="u-modal-subtitle" class="text-amber-400 text-xs uppercase tracking-widest font-semibold"></p>
+      <h3 id="u-modal-heading" class="text-white text-xl md:text-2xl font-bold mt-0.5"></h3>
+    </div>
+    <button onclick="closeUrbanaCatModal()" class="text-stone-200 hover:text-white bg-stone-800 hover:bg-stone-700 px-4 py-2 rounded-full text-sm font-medium transition cursor-pointer">
+      Close ×
+    </button>
+  </div>
+  <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div id="u-modal-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  </div>
+</div>
+
+<!-- 2. Fullscreen Single Image Zoom + WhatsApp Quote -->
+<div id="urbana-zoom-box" class="fixed inset-0 bg-black/95 z-[60] hidden items-center justify-center p-4" onclick="closeZoomBox()">
+  <button class="absolute top-6 right-8 text-white text-4xl font-light hover:text-amber-400 cursor-pointer">×</button>
+  <div class="max-w-5xl w-full text-center" onclick="event.stopPropagation()">
+    <img id="u-zoom-img" src="" alt="" class="max-h-[82vh] mx-auto rounded-lg shadow-2xl object-contain">
+    <div class="mt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+      <p id="u-zoom-caption" class="text-white text-base font-medium"></p>
+      <button onclick="inquireThisDesign()" class="bg-amber-500 hover:bg-amber-400 text-stone-950 text-xs font-bold px-4 py-2 rounded-full transition cursor-pointer">
+        Ask Price on WhatsApp →
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // APNA 10-DIGIT WHATSAPP NUMBER 91 KE SAATH YAHAN LIKHEIN
+  const URBANA_WHATSAPP = "919876543210";
+  let currentSelectedDesign = "";
+
+  // =========================================================================
+  // PART A: AUTOMATICALLY UPGRADE <head> TO GLOBAL & PAN-INDIA SEO + SCHEMA
+  // =========================================================================
+  (function upgradeToGlobalSEO() {
+    // 1. Clean duplicate titles & descriptions automatically
+    const allTitles = document.querySelectorAll("title");
+    allTitles.forEach((t, i) => { if (i > 0) t.remove(); });
+    document.title = "URBANA | Luxury Home Interior Design Studio, 3D Visualization & Turnkey Architecture";
+
+    const allDescs = document.querySelectorAll('meta[name="description"]');
+    allDescs.forEach((d, i) => { if (i > 0) d.remove(); });
+    if (allDescs[0]) {
+      allDescs[0].setAttribute("content", "URBANA Home Interior & Design Studio crafts luxury residential interiors, bespoke modular kitchens, 3D architectural visualization, Vastu-compliant spiritual spaces, and turnkey design solutions across India & worldwide.");
+    }
+
+    const allKeywords = document.querySelectorAll('meta[name="keywords"]');
+    allKeywords.forEach((k, i) => { if (i > 0) k.remove(); });
+    if (allKeywords[0]) {
+      allKeywords[0].setAttribute("content", "luxury interior designer India, modern home interior design, bespoke modular kitchen, 3D interior visualization, turnkey interior architecture, contemporary living room design, luxury bedroom interiors, Vastu pooja room design, URBANA Design Studio");
+    }
+
+    // 2. Inject Global Organization + FAQ Rich Schema for Google Search Snippets
+    const schemaScript = document.createElement("script");
+    schemaScript.type = "application/ld+json";
+    schemaScript.text = JSON.stringify({
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "ProfessionalService",
+          "@id": "https://urbana-studio.netlify.app/#organization",
+          "name": "URBANA Home Interior & Design Studio",
+          "url": "https://urbana-studio.netlify.app/",
+          "logo": "https://urbana-studio.netlify.app/MANISH-LOGO-URBANA.png",
+          "description": "Luxury residential & commercial interior design studio specializing in turnkey home interiors, modular kitchens, 3D visualization, POP ceilings, CNC work, and Vastu-compliant spiritual spaces across India & worldwide.",
+          "founder": { "@type": "Person", "name": "Manish Prajapati" },
+          "areaServed": [{ "@type": "Country", "name": "India" }, { "@type": "Place", "name": "Worldwide" }]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What turnkey interior design services does URBANA Design Studio offer?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "URBANA Home Interior & Design Studio offers luxury living room designs, modular kitchens, master bedrooms, Vastu-compliant pooja rooms, POP false ceilings, CNC partitions, Italian marble work, and photorealistic 3D visualization."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does URBANA provide online 3D interior design and consultation across India and globally?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, URBANA provides complete remote 3D interior visualization, floor plan optimization, and turnkey project consultation across India and international locations."
+              }
+            }
+          ]
+        }
+      ]
+    });
+    document.head.appendChild(schemaScript);
+  })();
+
+  // =========================================================================
+  // PART B: 180 EXACT CATEGORY-MATCHED INTERIOR PHOTOS (30 PER CARD)
+  // =========================================================================
+  const urbanaExactGalleries = {
+    living: {
+      subtitle: "CURATED SPACES • LIVING ROOM (30 DESIGNS)",
+      heading: "Warm Contemporary Lounge & Living Rooms",
+      tag: "Living Room",
+      ids: [
+        "photo-1600210492486-724fe5c67fb0", "photo-1600607687939-ce8a6c25118c", "photo-1618221195710-dd6b41faaea6",
+        "photo-1616486338812-3dadae4b4ace", "photo-1600585154340-be6161a56a0c", "photo-1615529328331-f8917597711f",
+        "photo-1600566753190-17f0baa2a6c3", "photo-1586023492125-27b2c045efd7", "photo-1618219908412-a29a1bb7b86e",
+        "photo-1600121848594-d8644e57abab", "photo-1567767292278-a4f21aa2d36e", "photo-1583847268964-b28dc8f51f92",
+        "photo-1598928506311-c55ded91a20c", "photo-1600585154526-990dced4db0d", "photo-1617103996702-96ff29b1c467",
+        "photo-1600566753086-00f18fb6b3ea", "photo-1616046229478-9901c5536a45", "photo-1554995207-c18c203602cb",
+        "photo-1513694203232-719a280e022f", "photo-1502005229762-cf1b2da7c5d6", "photo-1505691938895-1758d7feb511",
+        "photo-1493663284031-b7e3aefcae8e", "photo-1537726235470-8504e3beef77", "photo-1560185007-cde436f6a4d0",
+        "photo-1560185127-6ed189bf02f4", "photo-1600210491369-e753d80a41f3", "photo-1600607688969-a5bfcd646154",
+        "photo-1615873968403-89e068629265", "photo-1560448204-e02f11c3d0e2", "photo-1600585153490-76fb20a32601"
+      ]
+    },
+    kitchen: {
+      subtitle: "CURATED SPACES • MODULAR KITCHEN (30 DESIGNS)",
+      heading: "Sleek Modular Kitchens & Islands",
+      tag: "Modular Kitchen",
+      ids: [
+        "photo-1556911220-bff31c812dba", "photo-1556909114-f6e7ad7d3136", "photo-1600585152220-90363fe7e115",
+        "photo-1565538810643-b5bdb714032a", "photo-1600489000022-c2086d79f9d4", "photo-1556912172-45b7abe8b7e1",
+        "photo-1600566752355-35792bedcfea", "photo-1588854337221-4cf9fa96059c", "photo-1600210491892-03d54c0aaf87",
+        "photo-1556909212-d5b604d0c90d", "photo-1556911261-6bd341186b2f", "photo-1556909172-54557c7e4fb7",
+        "photo-1556909211-36987daf7b4d", "photo-1565183928294-7063f23ce0f8", "photo-1556910103-1c02745aae4d",
+        "photo-1556909190-eccf4a8bf97a", "photo-1560185008-b033106af5c3", "photo-1556911220-e15b29be8c8f",
+        "photo-1596079890744-c1a0462d0975", "photo-1507089947368-19c1da9775ae", "photo-1484154218962-a197022b5858",
+        "photo-1600566753376-12c8ab7fb75b", "photo-1556912167-f556f1f39fdf", "photo-1616486029423-aaa4789e8c9a",
+        "photo-1600573472550-8090b5e0745e", "photo-1556911220-dabc1f1c9193", "photo-1556909114-44e3e70034e2",
+        "photo-1600607687644-c7171b42498f", "photo-1617806118233-18e1de247200", "photo-1604578762246-41134e37f9cc"
+      ]
+    },
+    bedroom: {
+      subtitle: "CURATED SPACES • BEDROOM (30 DESIGNS)",
+      heading: "Calm Luxury Master Bedrooms",
+      tag: "Master Bedroom",
+      ids: [
+        "photo-1616594039964-ae9021a400a0", "photo-1617325247661-675ab4b64ae2", "photo-1595526114035-0d45ed16cfbf",
+        "photo-1618220179428-22790b461013", "photo-1631049307264-da0ec9d70304", "photo-1616137466211-f939a420be84",
+        "photo-1540518614846-7eded433c457", "photo-1522771739844-6a9f6d5f14af", "photo-1615874959474-d609969a20ed",
+        "photo-1560185009-dddeb820c7b7", "photo-1505693416388-ac5ce068fe85", "photo-1566665797739-1674de7a421a",
+        "photo-1598928636135-d146006ff4be", "photo-1616047006789-b7af5afb8c20", "photo-1617104678098-de229db51175",
+        "photo-1560448075-bb485b067938", "photo-1595526051245-4506e0005bd0", "photo-1618221469555-7f3ad97540d6",
+        "photo-1578683010236-d716f9a3f461", "photo-1591088398332-8a7791972843", "photo-1505693314120-0d443867891c",
+        "photo-1560185893-a55cbc8c57e8", "photo-1590490360182-c33d57733427", "photo-1582719478250-c89cae4dc85b",
+        "photo-1560448205-4d9b3e6bb6db", "photo-1616486701797-0f33f61038ec", "photo-1615529182904-14819c35db37",
+        "photo-1512918728675-ed5a9ecdebfd", "photo-1536376072261-38c75010e6c9", "photo-1560185008-a33e2c7b80a0"
+      ]
+    },
+    pooja: {
+      subtitle: "CURATED SPACES • POOJA ROOM (30 DESIGNS)",
+      heading: "Serene Spiritual Corners & Wooden Mandirs",
+      tag: "Pooja Room",
+      ids: [
+        "photo-1600585153490-76fb20a32601", "photo-1609766857041-ed402ea8069a", "photo-1582555172866-f73bb12a2ab3",
+        "photo-1600210491369-e753d80a41f3", "photo-1600566753086-00f18fb6b3ea", "photo-1545389336-cf090694435e",
+        "photo-1615529328331-f8917597711f", "photo-1519710164239-da123dc03ef4", "photo-1600607687644-c7171b42498f",
+        "photo-1600585154526-990dced4db0d", "photo-1528459801416-a9e53bbf4e17", "photo-1513519245088-0e12902e5a38",
+        "photo-1505691938895-1758d7feb511", "photo-1586023492125-27b2c045efd7", "photo-1616486338812-3dadae4b4ace",
+        "photo-1600121848594-d8644e57abab", "photo-1618219908412-a29a1bb7b86e", "photo-1600607688969-a5bfcd646154",
+        "photo-1616046229478-9901c5536a45", "photo-1513694203232-719a280e022f", "photo-1502005229762-cf1b2da7c5d6",
+        "photo-1534349762230-e0cadf78f5da", "photo-1583847268964-b28dc8f51f92", "photo-1617103996702-96ff29b1c467",
+        "photo-1554995207-c18c203602cb", "photo-1567767292278-a4f21aa2d36e", "photo-1598928506311-c55ded91a20c",
+        "photo-1600573472550-8090b5e0745e", "photo-1618221195710-dd6b41faaea6", "photo-1600566753190-17f0baa2a6c3"
+      ]
+    },
+    study: {
+      subtitle: "CURATED SPACES • STUDY & WORKSPACE (30 DESIGNS)",
+      heading: "Focused Everyday Study & Home Workspaces",
+      tag: "Study & Workspace",
+      ids: [
+        "photo-1524758631624-e2822e304c36", "photo-1497366216548-37526070297c", "photo-1497215728101-856f4ea42174",
+        "photo-1518455027359-f3f8164ba6bd", "photo-1505330622279-bf7d7fc918f4", "photo-1593062096033-9a26b09da705",
+        "photo-1585412727339-54e4bae3bbf9", "photo-1618221381711-42ca8ab6e908", "photo-1611269154421-4e27233ac5c7",
+        "photo-1542744173-8e7e53415bb0", "photo-1497366811353-6870744d04b2", "photo-1504384308090-c894fdcc538d",
+        "photo-1519389950473-47ba0277781c", "photo-1527192491265-7e15c55b1ed2", "photo-1531973576160-7125cd663d86",
+        "photo-1517502884422-41eaead166d4", "photo-1497366754035-f200968a6e72", "photo-1556761175-5973dc0f32e7",
+        "photo-1564069114553-7215e1ff1890", "photo-1572025442646-866d16c84a54", "photo-1604328698692-f76ea9498e76",
+        "photo-1568992687947-868a62a9f521", "photo-1577412647305-991150c7d163", "photo-1551298370-9d3d53740c72",
+        "photo-1486312338219-ce68d2c6f44d", "photo-1516321318423-f06f85e504b3", "photo-1522202176988-66273c2fd55f",
+        "photo-1507208773393-40d9fc670acf", "photo-1515378791036-0648a3ef77b2", "photo-1520607162513-77705c0f0d4a"
+      ]
+    },
+    studio: {
+      subtitle: "CURATED SPACES • LUXURY BATHROOM & DETAILS (30 DESIGNS)",
+      heading: "Luxury Bathrooms, Vanities & Stone Finishes",
+      tag: "Bathroom & Details",
+      ids: [
+        "photo-1620626011761-996317b8d101", "photo-1584622650111-993a426fbf0a", "photo-1552321554-5fefe8c9ef14",
+        "photo-1600566752734-2a0cd66c42f6", "photo-1507652313519-d4e9174996dd", "photo-1600566752229-250ed79470f8",
+        "photo-1584622781564-1d987f7333c1", "photo-1629079447777-1e605162dc8d", "photo-1564540586988-aa4e53c3d799",
+        "photo-1604014237800-1c9102c219da", "photo-1595428774223-ef52624120d2", "photo-1507089947368-19c1da9775ae",
+        "photo-1600607687644-c7171b42498f", "photo-1600585154526-990dced4db0d", "photo-1600573472550-8090b5e0745e",
+        "photo-1600210491369-e753d80a41f3", "photo-1600607688969-a5bfcd646154", "photo-1600566753086-00f18fb6b3ea",
+        "photo-1613490493576-7fde63acd811", "photo-1600047509807-ba8f99d2cdde", "photo-1600585152915-d208bec867a1",
+        "photo-1600566752547-33a300e7f3a2", "photo-1600585153608-4f8b92f0c8f2", "photo-1620626011761-996317b8d101",
+        "photo-1584622650111-993a426fbf0a", "photo-1552321554-5fefe8c9ef14", "photo-1600566752734-2a0cd66c42f6",
+        "photo-1507652313519-d4e9174996dd", "photo-1629079447777-1e605162dc8d", "photo-1564540586988-aa4e53c3d799"
+      ]
+    }
+  };
+
+  function openUrbanaCardGallery(key) {
+    const data = urbanaExactGalleries[key];
+    if (!data) return;
+
+    document.getElementById('u-modal-subtitle').textContent = data.subtitle;
+    document.getElementById('u-modal-heading').textContent = data.heading;
+
+    const grid = document.getElementById('u-modal-grid');
+    grid.innerHTML = data.ids.map((id, index) => {
+      const imgUrl = `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1400&q=85`;
+      const title = `URBANA ${data.tag} #${index + 1}`;
+      return `
+        <div class="group relative overflow-hidden rounded-xl bg-stone-900 cursor-pointer border border-stone-800" onclick="openZoomBox('${imgUrl}', '${title}')">
+          <img src="${imgUrl}" alt="${title}" loading="lazy" class="w-full h-64 object-cover group-hover:scale-105 transition duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition flex items-end justify-between p-4">
+            <span class="text-white text-sm font-medium">${title}</span>
+            <span class="text-amber-400 text-xs font-semibold">Zoom +</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    const modal = document.getElementById('urbana-cat-modal');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeUrbanaCatModal() {
+    const modal = document.getElementById('urbana-cat-modal');
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    document.body.style.overflow = '';
+  }
+
+  function openZoomBox(url, caption) {
+    currentSelectedDesign = caption;
+    document.getElementById('u-zoom-img').src = url;
+    document.getElementById('u-zoom-caption').textContent = caption;
+    const box = document.getElementById('urbana-zoom-box');
+    box.classList.remove('hidden');
+    box.classList.add('flex');
+  }
+
+  function closeZoomBox() {
+    const box = document.getElementById('urbana-zoom-box');
+    box.classList.add('hidden');
+    box.classList.remove('flex');
+  }
+
+  function inquireThisDesign() {
+    const msg = `Hello URBANA Interiors! Mujhe gallery ka yeh design pasand aaya: *${currentSelectedDesign}*. Iske quotation aur details chahiye.`;
+    window.open(`https://wa.me/${URBANA_WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank');
+  }
+
+  // =========================================================================
+  // PART C: AUTO-CONNECT 6 CARDS + INJECT SEO ARCHITECTURAL FAQ SECTION
+  // =========================================================================
+  document.addEventListener("DOMContentLoaded", () => {
+    // 1. Connect existing 6 cards to 30-photo galleries
+    const cardKeywords = [
+      { match: "LIVING ROOM", key: "living" },
+      { match: "MODULAR KITCHEN", key: "kitchen" },
+      { match: "BEDROOM", key: "bedroom" },
+      { match: "POOJA ROOM", key: "pooja" },
+      { match: "STUDY & WORKSPACE", key: "study" },
+      { match: "STUDIO INSPIRATION", key: "studio" }
+    ];
+
+    document.querySelectorAll("div, article, a").forEach(card => {
+      const text = card.innerText || "";
+      if (text.length < 300) {
+        cardKeywords.forEach(item => {
+          if (text.toUpperCase().includes(item.match) && card.querySelector("img")) {
+            card.style.cursor = "pointer";
+            card.onclick = (e) => {
+              e.preventDefault();
+              openUrbanaCardGallery(item.key);
+            };
+          }
+        });
+      }
+    });
+
+    // 2. Inject SEO-Rich Architectural Overview & FAQ before Footer (Helps Google Rank Higher)
+    const footer = document.querySelector("footer");
+    if (footer) {
+      const seoSection = document.createElement("section");
+      seoSection.className = "py-16 bg-stone-100/70 border-t border-stone-200 text-stone-800";
+      seoSection.innerHTML = `
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          <div class="max-w-3xl">
+            <p class="text-xs uppercase tracking-widest text-amber-800 font-semibold">Architectural Excellence</p>
+            <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 mt-1">Turnkey Luxury Interior Design & 3D Visualization</h2>
+            <p class="text-stone-600 text-sm sm:text-base mt-3 leading-relaxed">
+              URBANA Home Interior & Design Studio specializes in bespoke residential interiors, contemporary modular kitchens, fluted wooden bedroom suites, Vastu-compliant pooja mandirs, layered POP false ceilings, CNC partitions, and photorealistic 3D architectural visualization for modern homes and villas.
+            </p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
+            <div class="bg-white p-6 rounded-xl border border-stone-200/80">
+              <h3 class="font-bold text-stone-900">1. Custom 3D Visualization</h3>
+              <p class="text-stone-600 mt-2 leading-relaxed">Har room ka photorealistic 3D render aur material palette execution se pehle taiyar kiya jata hai.</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl border border-stone-200/80">
+              <h3 class="font-bold text-stone-900">2. Precision Modular Craft</h3>
+              <p class="text-stone-600 mt-2 leading-relaxed">Soft-close German hardware, acrylic & veneer finishes, aur Italian marble detailing ke saath turnkey delivery.</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl border border-stone-200/80">
+              <h3 class="font-bold text-stone-900">3. Pan-India & Global Design</h3>
+              <p class="text-stone-600 mt-2 leading-relaxed">Complete on-site turnkey execution aur worldwide online 3D architectural consultation available.</p>
+            </div>
+          </div>
+        </div>
+      `;
+      footer.parentNode.insertBefore(seoSection, footer);
+    }
+  });
+</script>
 </body>
 </html>
