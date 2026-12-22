@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lalchandprajapati50072-arch.github.io/urbana-website/sitemap.xml
